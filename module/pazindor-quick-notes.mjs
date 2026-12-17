@@ -1,6 +1,12 @@
+import { registerKeybindings } from "./keybindings.mjs";
 import { openMyJournal, openQuickNote, registerModuleSocket } from "./notes-manager.mjs";
+import { registerModuleSettings } from "./settings.mjs";
 
-// Hooks.once('init', () => registerGameSettings());
+Hooks.once('init', () => {
+  registerModuleSettings();
+  registerKeybindings();
+});
+
 Hooks.on("ready", () => {
   createQuickNotesButtons();
   registerModuleSocket();
@@ -22,8 +28,10 @@ function createQuickNotesButtons() {
   menu.setAttribute('data-application-part', 'layers');
   menu.style.gap= "5px";
 
-  menu.appendChild(_button("my-journal-button", "fa-book-open", game.i18n.localize("PQN.title.myJournal"), openMyJournal));
-  menu.appendChild(_button("quick-note-button", "fa-notes", game.i18n.localize("PQN.title.quickNote"), openQuickNote));
+  const quickNoteLabel = `${game.i18n.localize("PQN.title.quickNote")} (${_keybindToText(game.keybindings.get("pazindor-quick-notes", "quickNote"))})`;
+  const myJournalLabel = `${game.i18n.localize("PQN.title.myJournal")} (${_keybindToText(game.keybindings.get("pazindor-quick-notes", "myJournal"))})`;
+  menu.appendChild(_button("my-journal-button", "fa-book-open", myJournalLabel, openMyJournal));
+  menu.appendChild(_button("quick-note-button", "fa-notes", quickNoteLabel, openQuickNote));
 
   const ulLeftColumn = document.querySelector('#ui-left').querySelector('#ui-left-column-1');
   const players = ulLeftColumn.querySelector("#players");
@@ -56,4 +64,12 @@ function _button(id, icon, title, func) {
   const wrapper = document.createElement('li');
   wrapper.appendChild(button);
   return wrapper;
+}
+
+function _keybindToText(keybind) {
+  if (!keybind) return "";
+  if (!keybind[0]) return "";
+  let humanized = foundry.applications.sidebar.apps.ControlsConfig.humanizeBinding(keybind[0]);
+  humanized = humanized.replace("Control", "Ctrl");
+  return humanized;
 }

@@ -6,10 +6,10 @@
     "email": "xxpazindorxx@gmail.com",
     "discord": "Patryk#6024"
   }],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": {
-    "minimum": "13",
-    "verified": "13"
+    "minimum": "14",
+    "verified": "14"
   },
   "socket": true,
   "esmodules": [
@@ -26,6 +26,6 @@
   },
   "description": "<p>A simple module that allows you to quickly save notes and create private journals.</p>",
   "url": "",
-  "manifest": "https://github.com/pazindorb/pazindor-quick-notes/releases/download/1.0.0/module.json",
-  "download": "https://github.com/pazindorb/pazindor-quick-notes/releases/download/1.0.0/pazindor-quick-notes.zip"
+  "manifest": "https://github.com/pazindorb/pazindor-quick-notes/releases/download/1.1.0/module.json",
+  "download": "https://github.com/pazindorb/pazindor-quick-notes/releases/download/1.1.0/pazindor-quick-notes.zip"
 }

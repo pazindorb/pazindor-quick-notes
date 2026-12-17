@@ -1,6 +1,11 @@
 {
   "PQN.title.quickNote": "Open Quick Note",
   "PQN.title.myJournal": "Open My Journal",
+
+  "PQN.settings.fontSize": "Override Font Size",
+  "PQN.settings.fontColor": "Override Font Color",
+  "PQN.settings.fontFamily": "Override Font Family",
+  "PQN.settings.background": "Override Background Color",
   
   "PQN.warn.journalCreationProblem": "Problem occured when creating Quick Journal instance.",
   "PQN.warn.noActiveGM": "You have no permissions to create JournalEntry you need to wait for active GM and try again.",

@@ -11,20 +11,34 @@ async function open(quick) {
   const journalUuid = quickNotes?.journalUuid;
   const journal = await fromUuid(journalUuid);
   if (!journal) {
-    return await createQuickNotesJournal(quick);
+    await createQuickNotesJournal(quick);
+    return
   }
 
   if (quick) {
     const page = journal.pages.get(quickNotes?.mainPageId);
     if (page) {
-      return page.sheet.render(true);
+      if (page.sheet.rendered) {
+        page.sheet.close();
+        return;
+      }
+
+      await page.sheet.render(true);
+      addStyleToPage(page);
+      return;
     }
     else {
       console.warn(game.i18n.localize("PQN.console.pageNotFound"));
-      return ui.notifications.warn(game.i18n.localize("PQN.warn.pageNotFound"));
+      ui.notifications.warn(game.i18n.localize("PQN.warn.pageNotFound"));
+      return;
     }
   }
-  await journal.sheet.render(true);
+  if (journal.sheet.rendered) {
+    journal.sheet.close()
+  }
+  else {
+    journal.sheet.render(true);
+  }
 }
 
 async function createQuickNotesJournal(quick) {
@@ -81,6 +95,25 @@ function journalData() {
       }
     ]
   }
+}
+
+function addStyleToPage(page) {
+  const fontColor = game.settings.get("pazindor-quick-notes", "fontColor");
+  const fontSize = game.settings.get("pazindor-quick-notes", "fontSize");
+  const fontFamily = game.settings.get("pazindor-quick-notes", "fontFamily");
+  const background = game.settings.get("pazindor-quick-notes", "background");
+
+  let style = "";
+  if (fontColor) style += `color: ${fontColor};`;
+  if (fontSize) style += `font-size: ${fontSize}px;`;
+  if (fontFamily) style += `font-family: ${fontFamily};`;
+  if (background) style += `background: ${background};`;
+
+  page.sheet.element.classList.add("pazindor-quick-notes-page");
+
+  const styleContainer = document.createElement("style");
+  styleContainer.textContent = `.pazindor-quick-notes-page .editor-container .editor-content, .pazindor-quick-notes-page .editor-container .ProseMirror { ${style} }`;
+  page.sheet.element.append(styleContainer);
 }
 
 //===========================
